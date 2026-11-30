@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vibhu Mishra</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vibhu Mishra, data engineer, backend developer and active open source contributor in Bengaluru, India.">
+<meta name="description" content="Vibhu Mishra, backend developer, data engineer and active open source contributor in Bengaluru, India.">
 <meta property="og:title" content="Vibhu Mishra">
-<meta property="og:description" content="Data engineer, backend developer and active open source contributor. Pipelines on Azure Databricks, Fabric and SQL Server, and the services around them.">
+<meta property="og:description" content="Backend developer and data engineer. REST APIs in Go, Python and TypeScript, 13 merged fixes in WSO2's open-source FHIR server, and the data pipelines behind them.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313222B'/%3E%3Cpath d='M9 16h14' stroke='%2393A6AA' stroke-width='2'/%3E%3Crect x='4' y='12' width='8' height='8' rx='1.5' fill='%235BC58C'/%3E%3Crect x='20' y='12' width='8' height='8' rx='1.5' fill='%23E7B247'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -325,6 +325,13 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .tbl li em { font-style: normal; color: var(--console-muted); white-space: nowrap; }
 .tbl li em.fk { color: var(--c-accent); }
 
+/* Open source: one log per project */
+.oss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.oss .wide { grid-column: 1 / -1; }
+.console a { color: var(--c-accent); }
+.console a:focus-visible { outline-color: var(--c-accent); }
+.log .s.run { color: var(--c-run); }
+
 /* Skills */
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; }
 .skills h3 { font-family: var(--display); font-stretch: 112%; font-weight: 750; font-size: 1.5rem; margin-bottom: 16px; }
@@ -364,6 +371,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
 @media (max-width: 900px) {
   .hero-row { grid-template-columns: minmax(0, 1fr); }
   .p-grid { grid-template-columns: minmax(0, 1fr); }
+  .oss { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .dag { grid-template-columns: minmax(0, 1fr); gap: 52px; }
@@ -391,8 +399,9 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
 <header class="top wrap">
   <a class="me" href="#">Vibhu Mishra</a>
   <nav aria-label="Sections">
-    <a href="#pipelines">Pipelines</a>
     <a href="#backend">Backend</a>
+    <a href="#open-source">Open source</a>
+    <a href="#pipelines">Pipelines</a>
     <a href="#llm-apps">LLM apps</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -403,12 +412,12 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
     <h1 class="name" id="name">Vibhu Mishra</h1>
     <div class="hero-row">
     <ul class="roles">
-      <li>Data engineer</li>
       <li>Backend developer</li>
+      <li>Data engineer</li>
       <li>Active open source contributor</li>
     </ul>
     <div class="hero-side">
-      <p class="intro">I build data pipelines and the services that sit on top of them. At <strong>314e Corporation</strong> I load and clean SQL Server data with SSIS and T-SQL, and I'm moving that ETL to Microsoft Fabric. Before that I built PySpark pipelines on Azure Databricks at <strong>Sigmoid</strong>. I also build RAG pipelines and MCP servers that let LLMs work with that data. Based in Bengaluru, open to remote work.</p>
+      <p class="intro">I build backend services and the data systems behind them. In open source, 13 of my fixes are merged into <strong>WSO2's FHIR server</strong>, a REST API written in Go on PostgreSQL. At <strong>314e Corporation</strong> I write T-SQL procedures and SSIS loads on SQL Server and I'm moving them to Microsoft Fabric. Before that I built FastAPI and Flask data APIs and PySpark pipelines at <strong>Sigmoid</strong>. Based in Bengaluru, open to remote work.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:vibhucr07@gmail.com">Email me</a>
         <a class="btn" href="https://github.com/vibhuthespeedst">GitHub</a>
@@ -442,9 +451,9 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
           <h3>Data Engineer Intern, Sigmoid</h3>
           <p class="when">Jan 2026 – Jul 2026</p>
           <ul>
+            <li>FastAPI and Flask data APIs for analytics teams</li>
             <li>PySpark ETL on Azure Databricks, Bronze, Silver and Gold layers on ADLS Gen2</li>
             <li>Scheduling and deploys with ADF, Airflow and GitHub Actions</li>
-            <li>FastAPI and Flask data APIs for analytics teams</li>
           </ul>
           <span class="state ok">success</span>
         </li>
@@ -454,13 +463,219 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
           <h3>Associate Software Engineer (Data), 314e Corporation</h3>
           <p class="when">Aug 2026 – now</p>
           <ul>
-            <li>Incremental loads from SQL Server and flat files with SSIS</li>
             <li>T-SQL procedures and views, tuned with execution plans and indexes</li>
+            <li>Incremental loads from SQL Server and flat files with SSIS</li>
             <li>Moving SSIS ETL to Fabric pipelines and Lakehouse tables</li>
           </ul>
           <span class="state running">running</span>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section" id="backend" aria-labelledby="backend-h">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="backend-h">Backend services</h2>
+        <p>APIs, server code and the data models behind them, in open source and in my own projects.</p>
+      </header>
+
+      <article class="project" id="wso2-fhir" aria-labelledby="p-wso2">
+        <div class="p-head">
+          <div>
+            <h3 id="p-wso2">WSO2 FHIR server</h3>
+            <p class="what">Open source contributions, Go</p>
+          </div>
+          <p class="p-meta">
+            <span>13 merged PRs, 2026</span>
+            <a href="https://github.com/wso2/fhir-server/pulls?q=is%3Apr+author%3Avibhuthespeedst+is%3Amerged">My merged PRs</a>
+          </p>
+        </div>
+        <p class="lede">WSO2's open-source FHIR R4 server, a health-records REST API in Go on PostgreSQL. I find places where its API breaks the FHIR spec and fix them: bad input that returned 200, conditional requests that created duplicates, and wrong paging and response headers.</p>
+        <div class="p-grid">
+          <figure class="console">
+            <figcaption><b>Request log</b><span>behaviour after my fixes</span></figcaption>
+            <ol class="log">
+              <li><span class="m">GET</span><span class="p">/RiskAssessment?probability=abc</span><span class="s warn">400 Bad Request</span><span class="b">was 200, searched as probability=0</span></li>
+              <li><span class="m">GET</span><span class="p">/Patient?birthdate=2024-13</span><span class="s warn">400 Bad Request</span><span class="b">was 200, rolled over to January 2025</span></li>
+              <li><span class="m">GET</span><span class="p">/Patient?name=%</span><span class="s ok">200 OK</span><span class="b">only names containing %, was every patient</span></li>
+              <li><span class="m">GET</span><span class="p">/Patient?_count=0</span><span class="s ok">200 OK</span><span class="b">count-only Bundle with a total, as R4 requires</span></li>
+              <li><span class="m">POST</span><span class="p">/Patient</span><span class="s ok">201 Created</span><span class="b">Prefer: return=minimal, empty body and a Last-Modified header</span></li>
+            </ol>
+          </figure>
+          <div>
+            <ul class="facts">
+              <li>Search validation: numbers and dates that don't parse return 400 instead of quietly searching for something else, and <code>%</code> and <code>_</code> are escaped before a value reaches SQL <code>LIKE</code>.</li>
+              <li>Conditional requests: an <code>If-None-Exist</code> that can't be evaluated returns 400 instead of creating a duplicate, and bad criteria in conditional update and delete return 400 instead of 500.</li>
+              <li>Responses: <code>_count=0</code> returns a count-only Bundle, paging links use the page size the store applies, writes honour <code>Prefer: return</code>, and XML input with nested resources parses correctly.</li>
+              <li>Fixes come with regression tests and pass <code class="nw">go test -race</code> and golangci-lint.</li>
+            </ul>
+            <p class="stack"><b>Stack:</b> Go, chi, PostgreSQL (pgx), FHIR R4, GitHub Actions</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="vibnex" aria-labelledby="p-vibnex">
+        <div class="p-head">
+          <div>
+            <h3 id="p-vibnex">Vibnex</h3>
+            <p class="what">URL shortener API</p>
+          </div>
+          <p class="p-meta">
+            <span>Solo project, 2025</span>
+            <a href="https://vibnex-539c.vercel.app/">Live site</a>
+            <a href="https://github.com/vibhuthespeedst/Vibnex">Source on GitHub</a>
+          </p>
+        </div>
+        <p class="lede">Paste a long link, pick a short code, and share the short one. Two route handlers do all the work: one creates links, one redirects.</p>
+        <div class="p-grid">
+          <figure class="console">
+            <figcaption><b>Request log</b><span>example requests</span></figcaption>
+            <ol class="log">
+              <li><span class="m">POST</span><span class="p">/api/create</span><span class="s ok">200 OK</span><span class="b">{"long": "github.com/vibhuthespeedst", "code": "gh"}</span></li>
+              <li><span class="m">POST</span><span class="p">/api/create</span><span class="s warn">409 Conflict</span><span class="b">{"long": "example.com", "code": "gh"}</span></li>
+              <li><span class="m">POST</span><span class="p">/api/create</span><span class="s warn">400 Bad Request</span><span class="b">{"long": "not a url", "code": "x"}</span></li>
+              <li><span class="m">GET</span><span class="p">/gh</span><span class="s ok">302 Found</span><span class="b">Location: https://github.com/vibhuthespeedst</span></li>
+              <li><span class="m">GET</span><span class="p">/nope</span><span class="s warn">404 Not Found</span></li>
+            </ol>
+          </figure>
+          <div>
+            <ul class="facts">
+              <li>The create route validates input, adds <code>https://</code> when the scheme is missing, and checks the short code is free before inserting.</li>
+              <li>The redirect route does a single lookup by short code and answers with a 302.</li>
+              <li>Moved storage from SQLite to Supabase PostgreSQL so it runs on Vercel's serverless functions.</li>
+            </ul>
+            <p class="stack"><b>Stack:</b> Next.js route handlers, Supabase (PostgreSQL), Vercel</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="fintrack" aria-labelledby="p-fintrack">
+        <div class="p-head">
+          <div>
+            <h3 id="p-fintrack">FinTrack</h3>
+            <p class="what">Personal finance backend and app</p>
+          </div>
+          <p class="p-meta">
+            <span>Team project, 2025</span>
+            <a href="https://github.com/vibhuthespeedst/Fintrack-Finance">Source on GitHub</a>
+          </p>
+        </div>
+        <p class="lede">Tracks spending across several accounts. Upload a bank statement PDF or a receipt, and its transactions are read, categorized and saved.</p>
+        <div class="p-grid">
+          <figure class="console">
+            <figcaption><b>Data model</b><span>Prisma, PostgreSQL</span></figcaption>
+            <div class="erd">
+              <div class="tbl">
+                <p class="tbl-name">User</p>
+                <ul>
+                  <li>id <em>pk</em></li>
+                  <li>clerkUserId <em>unique</em></li>
+                  <li>email <em>unique</em></li>
+                </ul>
+              </div>
+              <div class="tbl">
+                <p class="tbl-name">Account</p>
+                <ul>
+                  <li>userId <em class="fk">fk User</em></li>
+                  <li>type <em>enum</em></li>
+                  <li>balance <em>decimal</em></li>
+                  <li>isDefault <em>bool</em></li>
+                </ul>
+              </div>
+              <div class="tbl">
+                <p class="tbl-name">Transaction</p>
+                <ul>
+                  <li>accountId <em class="fk">fk Account</em></li>
+                  <li>userId <em class="fk">fk User</em></li>
+                  <li>amount <em>decimal</em></li>
+                  <li>category, date</li>
+                  <li>recurringInterval <em>enum</em></li>
+                </ul>
+              </div>
+              <div class="tbl">
+                <p class="tbl-name">Budget</p>
+                <ul>
+                  <li>userId <em class="fk">fk User, unique</em></li>
+                  <li>amount <em>decimal</em></li>
+                  <li>lastAlertSent <em>time</em></li>
+                </ul>
+              </div>
+            </div>
+          </figure>
+          <div>
+            <ul class="facts">
+              <li>Server actions validate input with Zod, then write the transaction and update the account balance in one Prisma <code>$transaction</code>, so balances can't drift from their rows.</li>
+              <li>Gemini reads uploaded statements and receipts and returns structured transactions, categorized from their descriptions.</li>
+              <li>Bulk delete reverses each transaction's effect on its account inside the same database transaction.</li>
+              <li>Filtered views export to <code>.xlsx</code>. Clerk handles sign-in.</li>
+            </ul>
+            <p class="stack"><b>Stack:</b> Next.js server actions, TypeScript, Prisma, PostgreSQL (Supabase), Zod, Gemini API, Clerk</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="open-source" aria-labelledby="oss-h">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="oss-h">Open source</h2>
+        <p>21 merged pull requests to WSO2's FHIR server, uutils coreutils and gophercloud, and 10 more in review, including Apache DataFusion and Apache Iceberg.</p>
+      </header>
+      <div class="oss">
+        <figure class="console wide">
+          <figcaption><b><a href="https://github.com/wso2/fhir-server/pulls?q=is%3Apr+author%3Avibhuthespeedst">wso2/fhir-server</a></b><span>Go, 13 merged, 2 in review</span></figcaption>
+          <ol class="log">
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/130">#130</a><span class="p">Reject a _page so large that the search offset overflows</span><span class="s run">in review</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/127">#127</a><span class="p">Ignore empty date and _lastUpdated search values</span><span class="s run">in review</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/125">#125</a><span class="p">Keep the resource type of nested resources in XML</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/124">#124</a><span class="p">Wrap single XML occurrences of repeating elements in arrays</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/123">#123</a><span class="p">Escape LIKE wildcards in string and token text searches</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/120">#120</a><span class="p">Treat _count=0 as a count-only search</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/113">#113</a><span class="p">Reject invalid year and year-month search dates</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/111">#111</a><span class="p">Report bad search params in compartment search and conditional requests</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/110">#110</a><span class="p">Use the store's page size in search paging links</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/109">#109</a><span class="p">Return 400 for non-numeric number and quantity search values</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/108">#108</a><span class="p">Use the exclusive band end for _lastUpdated searches</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/104">#104</a><span class="p">Don't treat _pretty as a search parameter</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/101">#101</a><span class="p">Reject an If-None-Exist that can't be evaluated instead of creating a duplicate</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/98">#98</a><span class="p">Honor Prefer: return and send Last-Modified on write responses</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/wso2/fhir-server/pull/97">#97</a><span class="p">Fix identifier, code and Condition onset search params in the seed CSV</span><span class="s ok">merged</span></li>
+          </ol>
+        </figure>
+        <figure class="console">
+          <figcaption><b><a href="https://github.com/uutils/coreutils/pulls?q=is%3Apr+author%3Avibhuthespeedst">uutils/coreutils</a></b><span>Rust, 4 merged, 1 in review</span></figcaption>
+          <ol class="log">
+            <li><a class="m" href="https://github.com/uutils/coreutils/pull/15931">#15931</a><span class="p">quoting_style: use single quotes for names with ' and !</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/uutils/coreutils/pull/15930">#15930</a><span class="p">od: accept T, P and E suffixes after 0 or 0x on 32-bit</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/uutils/coreutils/pull/15853">#15853</a><span class="p">quoting_style: escape U+2028 and U+2029 like control characters</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/uutils/coreutils/pull/15852">#15852</a><span class="p">basenc: decode --base58 input in one piece</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/uutils/coreutils/pull/15851">#15851</a><span class="p">version_cmp: compare endings when stems tie as versions</span><span class="s run">in review</span></li>
+          </ol>
+        </figure>
+        <figure class="console">
+          <figcaption><b><a href="https://github.com/gophercloud/gophercloud/pulls?q=is%3Apr+author%3Avibhuthespeedst">gophercloud/gophercloud</a></b><span>Go, 4 merged</span></figcaption>
+          <ol class="log">
+            <li><a class="m" href="https://github.com/gophercloud/gophercloud/pull/4107">#4107</a><span class="p">networking/v2: add created_at and updated_at to address groups</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/gophercloud/gophercloud/pull/4067">#4067</a><span class="p">attributestags: escape the tag in the URL</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/gophercloud/gophercloud/pull/4059">#4059</a><span class="p">fwaas_v2: add created_at and updated_at</span><span class="s ok">merged</span></li>
+            <li><a class="m" href="https://github.com/gophercloud/gophercloud/pull/4058">#4058</a><span class="p">neutron: support router empty name update</span><span class="s ok">merged</span></li>
+          </ol>
+        </figure>
+        <figure class="console wide">
+          <figcaption><b>In review elsewhere</b><span>7 pull requests</span></figcaption>
+          <ol class="log">
+            <li><a class="m" href="https://github.com/apache/datafusion/pull/27840">#27840</a><span class="p">flatten no longer returns values hidden behind a NULL inner list</span><span class="s run">in review</span><span class="b">apache/datafusion, Rust</span></li>
+            <li><a class="m" href="https://github.com/Infisical/go-sdk/pull/82">#82</a><span class="p">Renew instead of re-authenticating when accessTokenMaxTTL is 0</span><span class="s run">in review</span><span class="b">Infisical/go-sdk, Go</span></li>
+            <li><a class="m" href="https://github.com/Infisical/kubernetes-operator/pull/148">#148</a><span class="p">Log in again instead of replaying the auto-created service account token</span><span class="s run">in review</span><span class="b">Infisical/kubernetes-operator, Go</span></li>
+            <li><a class="m" href="https://github.com/openeverest/openeverest/pull/3494">#3494</a><span class="p">Require read-connection on the source of a cross-instance restore</span><span class="s run">in review</span><span class="b">openeverest/openeverest, Go</span></li>
+            <li><a class="m" href="https://github.com/mariadb-operator/mariadb-operator/pull/2012">#2012</a><span class="p">Add --reconcile-timeout flag</span><span class="s run">in review</span><span class="b">mariadb-operator/mariadb-operator, Go</span></li>
+            <li><a class="m" href="https://github.com/apache/iceberg-python/pull/4161">#4161</a><span class="p">Keep the row count when a scan selects no columns</span><span class="s run">in review</span><span class="b">apache/iceberg-python, Python</span></li>
+            <li><a class="m" href="https://github.com/mariadb-operator/mariadb-operator/pull/2005">#2005</a><span class="p">Exclude Helm release Secrets from the controller cache</span><span class="s run">in review</span><span class="b">mariadb-operator/mariadb-operator, Go</span></li>
+          </ol>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -568,115 +783,6 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
     </div>
   </section>
 
-  <section class="section" id="backend" aria-labelledby="backend-h">
-    <div class="wrap">
-      <header class="section-head">
-        <h2 id="backend-h">Backend services</h2>
-        <p>APIs and server code, and the data models behind them.</p>
-      </header>
-
-      <article class="project" id="vibnex" aria-labelledby="p-vibnex">
-        <div class="p-head">
-          <div>
-            <h3 id="p-vibnex">Vibnex</h3>
-            <p class="what">URL shortener API</p>
-          </div>
-          <p class="p-meta">
-            <span>Solo project, 2025</span>
-            <a href="https://vibnex-539c.vercel.app/">Live site</a>
-            <a href="https://github.com/vibhuthespeedst/Vibnex">Source on GitHub</a>
-          </p>
-        </div>
-        <p class="lede">Paste a long link, pick a short code, and share the short one. Two route handlers do all the work: one creates links, one redirects.</p>
-        <div class="p-grid">
-          <figure class="console">
-            <figcaption><b>Request log</b><span>example requests</span></figcaption>
-            <ol class="log">
-              <li><span class="m">POST</span><span class="p">/api/create</span><span class="s ok">200 OK</span><span class="b">{"long": "github.com/vibhuthespeedst", "code": "gh"}</span></li>
-              <li><span class="m">POST</span><span class="p">/api/create</span><span class="s warn">409 Conflict</span><span class="b">{"long": "example.com", "code": "gh"}</span></li>
-              <li><span class="m">POST</span><span class="p">/api/create</span><span class="s warn">400 Bad Request</span><span class="b">{"long": "not a url", "code": "x"}</span></li>
-              <li><span class="m">GET</span><span class="p">/gh</span><span class="s ok">302 Found</span><span class="b">Location: https://github.com/vibhuthespeedst</span></li>
-              <li><span class="m">GET</span><span class="p">/nope</span><span class="s warn">404 Not Found</span></li>
-            </ol>
-          </figure>
-          <div>
-            <ul class="facts">
-              <li>The create route validates input, adds <code>https://</code> when the scheme is missing, and checks the short code is free before inserting.</li>
-              <li>The redirect route does a single lookup by short code and answers with a 302.</li>
-              <li>Moved storage from SQLite to Supabase PostgreSQL so it runs on Vercel's serverless functions.</li>
-            </ul>
-            <p class="stack"><b>Stack:</b> Next.js route handlers, Supabase (PostgreSQL), Vercel</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="project" id="fintrack" aria-labelledby="p-fintrack">
-        <div class="p-head">
-          <div>
-            <h3 id="p-fintrack">FinTrack</h3>
-            <p class="what">Personal finance backend and app</p>
-          </div>
-          <p class="p-meta">
-            <span>Team project, 2025</span>
-            <a href="https://github.com/vibhuthespeedst/Fintrack-Finance">Source on GitHub</a>
-          </p>
-        </div>
-        <p class="lede">Tracks spending across several accounts. Upload a bank statement PDF or a receipt, and its transactions are read, categorized and saved.</p>
-        <div class="p-grid">
-          <figure class="console">
-            <figcaption><b>Data model</b><span>Prisma, PostgreSQL</span></figcaption>
-            <div class="erd">
-              <div class="tbl">
-                <p class="tbl-name">User</p>
-                <ul>
-                  <li>id <em>pk</em></li>
-                  <li>clerkUserId <em>unique</em></li>
-                  <li>email <em>unique</em></li>
-                </ul>
-              </div>
-              <div class="tbl">
-                <p class="tbl-name">Account</p>
-                <ul>
-                  <li>userId <em class="fk">fk User</em></li>
-                  <li>type <em>enum</em></li>
-                  <li>balance <em>decimal</em></li>
-                  <li>isDefault <em>bool</em></li>
-                </ul>
-              </div>
-              <div class="tbl">
-                <p class="tbl-name">Transaction</p>
-                <ul>
-                  <li>accountId <em class="fk">fk Account</em></li>
-                  <li>userId <em class="fk">fk User</em></li>
-                  <li>amount <em>decimal</em></li>
-                  <li>category, date</li>
-                  <li>recurringInterval <em>enum</em></li>
-                </ul>
-              </div>
-              <div class="tbl">
-                <p class="tbl-name">Budget</p>
-                <ul>
-                  <li>userId <em class="fk">fk User, unique</em></li>
-                  <li>amount <em>decimal</em></li>
-                  <li>lastAlertSent <em>time</em></li>
-                </ul>
-              </div>
-            </div>
-          </figure>
-          <div>
-            <ul class="facts">
-              <li>Server actions validate input with Zod, then write the transaction and update the account balance in one Prisma <code>$transaction</code>, so balances can't drift from their rows.</li>
-              <li>Gemini reads uploaded statements and receipts and returns structured transactions, categorized from their descriptions.</li>
-              <li>Bulk delete reverses each transaction's effect on its account inside the same database transaction.</li>
-              <li>Filtered views export to <code>.xlsx</code>. Clerk handles sign-in.</li>
-            </ul>
-            <p class="stack"><b>Stack:</b> Next.js server actions, TypeScript, Prisma, PostgreSQL (Supabase), Zod, Gemini API, Clerk</p>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <section class="section" id="llm-apps" aria-labelledby="llm-h">
     <div class="wrap">
       <header class="section-head">
@@ -740,6 +846,17 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
       </header>
       <div class="skills">
         <div>
+          <h3>Backend</h3>
+          <dl>
+            <div><dt>Languages</dt><dd>Go, Python, TypeScript, Rust, SQL</dd></div>
+            <div><dt>Services</dt><dd>REST APIs, Go with chi, FastAPI, Flask, Next.js route handlers</dd></div>
+            <div><dt>Databases</dt><dd>PostgreSQL, SQL Server, SQLite, Prisma</dd></div>
+            <div><dt>Testing</dt><dd>Go tests with the race detector, golangci-lint, pytest, Rust unit tests</dd></div>
+            <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, Terraform, GitHub Actions, Azure, GCP</dd></div>
+            <div><dt>LLM apps</dt><dd>RAG pipelines, MCP servers, LangChain, LangGraph</dd></div>
+          </dl>
+        </div>
+        <div>
           <h3>Data engineering</h3>
           <dl>
             <div><dt>Processing</dt><dd>PySpark, Spark SQL, T-SQL, Pandas</dd></div>
@@ -749,16 +866,6 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
             <div><dt>Data quality</dt><dd>PII masking, validation and reconciliation, lineage</dd></div>
           </dl>
         </div>
-        <div>
-          <h3>Backend</h3>
-          <dl>
-            <div><dt>Languages</dt><dd>Python, SQL, Go, Rust, TypeScript</dd></div>
-            <div><dt>Services</dt><dd>FastAPI, Flask, Next.js route handlers, REST APIs</dd></div>
-            <div><dt>Databases</dt><dd>SQL Server, PostgreSQL, SQLite, Prisma</dd></div>
-            <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, Terraform, GitHub Actions, Azure, GCP</dd></div>
-            <div><dt>LLM apps</dt><dd>RAG pipelines, MCP servers, LangChain, LangGraph</dd></div>
-          </dl>
-        </div>
       </div>
     </div>
   </section>
@@ -766,7 +873,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
   <section class="band contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <h2 id="contact-h">Contact</h2>
-      <p>I'm looking for remote data engineering and backend work. Email is the quickest way to reach me.</p>
+      <p>I'm looking for remote backend and data engineering work. Email is the quickest way to reach me.</p>
       <div class="email">
         <span id="email-text">vibhucr07@gmail.com</span>
         <button type="button" id="copy-email">Copy email</button>
@@ -782,7 +889,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
 </main>
 
 <footer>
-  <div class="wrap">Vibhu Mishra, Bengaluru. Updated October 2026.</div>
+  <div class="wrap">Vibhu Mishra, Bengaluru. Updated November 2026.</div>
 </footer>
 
 <script>
