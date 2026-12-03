@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vibhu Mishra</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vibhu Mishra, backend developer, data engineer and active open source contributor in Bengaluru, India.">
+<meta name="description" content="Vibhu Mishra, backend developer, data engineer, AI agent developer and active open source contributor in Bengaluru, India.">
 <meta property="og:title" content="Vibhu Mishra">
-<meta property="og:description" content="Backend developer and data engineer. REST APIs in Go, Python and TypeScript, 13 merged fixes in WSO2's open-source FHIR server, and the data pipelines behind them.">
+<meta property="og:description" content="Backend developer, data engineer and AI agent developer. REST APIs in Go, Python and TypeScript, AI agents with MCP and tool calling, and 23 merged open source pull requests.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313222B'/%3E%3Cpath d='M9 16h14' stroke='%2393A6AA' stroke-width='2'/%3E%3Crect x='4' y='12' width='8' height='8' rx='1.5' fill='%235BC58C'/%3E%3Crect x='20' y='12' width='8' height='8' rx='1.5' fill='%23E7B247'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,6 +315,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .log .s { grid-column: 3; grid-row: 1; white-space: nowrap; font-weight: 500; }
 .log .s.ok { color: var(--c-ok); }
 .log .s.warn { color: var(--c-run); }
+.console .out { margin-bottom: 14px; color: var(--console-muted); }
 
 /* ERD */
 .erd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -402,7 +403,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
     <a href="#backend">Backend</a>
     <a href="#open-source">Open source</a>
     <a href="#pipelines">Pipelines</a>
-    <a href="#llm-apps">LLM apps</a>
+    <a href="#ai-agents">AI agents</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -414,10 +415,11 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
     <ul class="roles">
       <li>Backend developer</li>
       <li>Data engineer</li>
+      <li>AI agent developer</li>
       <li>Active open source contributor</li>
     </ul>
     <div class="hero-side">
-      <p class="intro">I build backend services and the data systems behind them. In open source, 13 of my fixes are merged into <strong>WSO2's FHIR server</strong>, a REST API written in Go on PostgreSQL. At <strong>314e Corporation</strong> I write T-SQL procedures and SSIS loads on SQL Server and I'm moving them to Microsoft Fabric. Before that I built FastAPI and Flask data APIs and PySpark pipelines at <strong>Sigmoid</strong>. Based in Bengaluru, open to remote work.</p>
+      <p class="intro">I build backend services, data pipelines and AI agents. At <strong>314e Corporation</strong> I built an MCP server and an AI agent that writes SQL, runs it and checks the results, and I query Cerner Millennium health records and map them to FHIR. In open source, 23 of my pull requests are merged, 13 of them into <strong>WSO2's FHIR server</strong>, a REST API in Go on PostgreSQL. Before 314e I built data APIs and PySpark pipelines at <strong>Sigmoid</strong>. Based in Bengaluru, open to remote work.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:vibhucr07@gmail.com">Email me</a>
         <a class="btn" href="https://github.com/vibhuthespeedst">GitHub</a>
@@ -440,7 +442,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
           <p class="when">Nov 2022 – Jul 2026</p>
           <ul>
             <li>LeetCode 1809, CodeChef 3★, Codeforces Pupil</li>
-            <li>500+ problems solved</li>
+            <li>500+ problems solved, global rank 187 in CodeChef Starters 166</li>
             <li>Represented IIIT Surat in football at the Inter-IIIT Sports Meet twice <span class="nw">(2024–2025)</span></li>
           </ul>
           <span class="state ok">success</span>
@@ -449,11 +451,11 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
           <span class="packet" aria-hidden="true"></span>
           <span class="tid">intern_sigmoid</span>
           <h3>Data Engineer Intern, Sigmoid</h3>
-          <p class="when">Jan 2026 – Jul 2026</p>
+          <p class="when">Jan 2026 – Aug 2026</p>
           <ul>
-            <li>FastAPI and Flask data APIs for analytics teams</li>
-            <li>PySpark ETL on Azure Databricks, Bronze, Silver and Gold layers on ADLS Gen2</li>
-            <li>Scheduling and deploys with ADF, Airflow and GitHub Actions</li>
+            <li>FastAPI and Flask APIs for batch and streaming pipelines</li>
+            <li>PySpark on Azure Databricks and GCP; partitioning and caching cut query time by 40%+</li>
+            <li>Releases through GitHub Actions with tests and rollback, scheduling with ADF and Airflow</li>
           </ul>
           <span class="state ok">success</span>
         </li>
@@ -463,9 +465,10 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
           <h3>Associate Software Engineer (Data), 314e Corporation</h3>
           <p class="when">Aug 2026 – now</p>
           <ul>
-            <li>T-SQL procedures and views, tuned with execution plans and indexes</li>
-            <li>Incremental loads from SQL Server and flat files with SSIS</li>
-            <li>Moving SSIS ETL to Fabric pipelines and Lakehouse tables</li>
+            <li>MCP server and an AI agent that writes SQL, runs it and checks the results</li>
+            <li>EMR data dictionary extracted into a knowledge graph, with an AI agent that checks it against the EMR's UI</li>
+            <li>PL/SQL on Cerner Millennium (Oracle) and T-SQL on SQL Server, mapped to FHIR</li>
+            <li>Debugging Python pipelines across Snowflake, Airflow and Azure</li>
           </ul>
           <span class="state running">running</span>
         </li>
@@ -511,6 +514,43 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
               <li>Fixes come with regression tests and pass <code class="nw">go test -race</code> and golangci-lint.</li>
             </ul>
             <p class="stack"><b>Stack:</b> Go, chi, PostgreSQL (pgx), FHIR R4, GitHub Actions</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="repograph" aria-labelledby="p-repograph">
+        <div class="p-head">
+          <div>
+            <h3 id="p-repograph">repograph</h3>
+            <p class="what">Change-impact tool for Go services</p>
+          </div>
+          <p class="p-meta">
+            <span>Solo project, 2026</span>
+            <a href="https://github.com/vibhuthespeedst/repograph">Source on GitHub</a>
+          </p>
+        </div>
+        <p class="lede">Builds a graph of a Go codebase from its source: functions, HTTP routes, database tables and tests. Ask what a branch can break, and it follows the changed functions through the graph to the routes and tests they reach.</p>
+        <div class="p-grid">
+          <figure class="console">
+            <figcaption><b>repograph affected main</b><span>a real wso2/fhir-server branch</span></figcaption>
+            <p class="out">7 functions changed since main. Routes that can be affected: 6 of 32.</p>
+            <ol class="log">
+              <li><span class="m">DELETE</span><span class="p">/fhir/r4/{resourceType}</span></li>
+              <li><span class="m">GET</span><span class="p">/fhir/r4/{resourceType}</span></li>
+              <li><span class="m">POST</span><span class="p">/fhir/r4/{resourceType}</span></li>
+              <li><span class="m">PUT</span><span class="p">/fhir/r4/{resourceType}</span></li>
+              <li><span class="m">POST</span><span class="p">/fhir/r4/{resourceType}/_search</span></li>
+              <li><span class="m">GET</span><span class="p">/fhir/r4/{resourceType}/{id}/{targetResourceType}</span></li>
+            </ol>
+          </figure>
+          <div>
+            <ul class="facts">
+              <li>Answers impact, callers, callees, path, tables, routes and find questions, with JSON output for scripts.</li>
+              <li>Follows calls through interfaces to the types in the repo that implement them.</li>
+              <li>Hashes the Go and SQL files on every question and rebuilds when something changed, so the graph can't go stale. A cached answer takes about 50 ms.</li>
+              <li>Checked against wso2/fhir-server, where import links matched <code>go list</code> 31 of 31. CI runs <code class="nw">go test -race</code> on Linux, macOS and Windows.</li>
+            </ul>
+            <p class="stack"><b>Stack:</b> Go, golang.org/x/tools, GitHub Actions</p>
           </div>
         </div>
       </article>
@@ -621,7 +661,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
     <div class="wrap">
       <header class="section-head">
         <h2 id="oss-h">Open source</h2>
-        <p>21 merged pull requests to WSO2's FHIR server, uutils coreutils and gophercloud, and 10 more in review, including Apache DataFusion and Apache Iceberg.</p>
+        <p>23 merged pull requests to WSO2's FHIR server, uutils coreutils, gophercloud, Apache Iceberg and OpenEverest, and 10 more in review, including Apache DataFusion.</p>
       </header>
       <div class="oss">
         <figure class="console wide">
@@ -664,14 +704,16 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
           </ol>
         </figure>
         <figure class="console wide">
-          <figcaption><b>In review elsewhere</b><span>7 pull requests</span></figcaption>
+          <figcaption><b>Elsewhere</b><span>2 merged, 7 in review</span></figcaption>
           <ol class="log">
+            <li><a class="m" href="https://github.com/apache/iceberg-python/pull/4161">#4161</a><span class="p">Keep the row count when a scan selects no columns</span><span class="s ok">merged</span><span class="b">apache/iceberg-python, Python</span></li>
+            <li><a class="m" href="https://github.com/openeverest/openeverest/pull/3494">#3494</a><span class="p">Require read-connection on the source of a cross-instance restore</span><span class="s ok">merged</span><span class="b">openeverest/openeverest, Go</span></li>
+            <li><a class="m" href="https://github.com/openeverest/openeverest-operator/pull/995">#995</a><span class="p">Reject PostgreSQL schedules that share a backup storage</span><span class="s run">in review</span><span class="b">openeverest/openeverest-operator, Go</span></li>
+            <li><a class="m" href="https://github.com/openeverest/openeverest/pull/3796">#3796</a><span class="p">Reject namespace-scoped references in ClusterInstancePresets</span><span class="s run">in review</span><span class="b">openeverest/openeverest, Go</span></li>
             <li><a class="m" href="https://github.com/apache/datafusion/pull/27840">#27840</a><span class="p">flatten no longer returns values hidden behind a NULL inner list</span><span class="s run">in review</span><span class="b">apache/datafusion, Rust</span></li>
             <li><a class="m" href="https://github.com/Infisical/go-sdk/pull/82">#82</a><span class="p">Renew instead of re-authenticating when accessTokenMaxTTL is 0</span><span class="s run">in review</span><span class="b">Infisical/go-sdk, Go</span></li>
             <li><a class="m" href="https://github.com/Infisical/kubernetes-operator/pull/148">#148</a><span class="p">Log in again instead of replaying the auto-created service account token</span><span class="s run">in review</span><span class="b">Infisical/kubernetes-operator, Go</span></li>
-            <li><a class="m" href="https://github.com/openeverest/openeverest/pull/3494">#3494</a><span class="p">Require read-connection on the source of a cross-instance restore</span><span class="s run">in review</span><span class="b">openeverest/openeverest, Go</span></li>
             <li><a class="m" href="https://github.com/mariadb-operator/mariadb-operator/pull/2012">#2012</a><span class="p">Add --reconcile-timeout flag</span><span class="s run">in review</span><span class="b">mariadb-operator/mariadb-operator, Go</span></li>
-            <li><a class="m" href="https://github.com/apache/iceberg-python/pull/4161">#4161</a><span class="p">Keep the row count when a scan selects no columns</span><span class="s run">in review</span><span class="b">apache/iceberg-python, Python</span></li>
             <li><a class="m" href="https://github.com/mariadb-operator/mariadb-operator/pull/2005">#2005</a><span class="p">Exclude Helm release Secrets from the controller cache</span><span class="s run">in review</span><span class="b">mariadb-operator/mariadb-operator, Go</span></li>
           </ol>
         </figure>
@@ -783,18 +825,18 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
     </div>
   </section>
 
-  <section class="section" id="llm-apps" aria-labelledby="llm-h">
+  <section class="section" id="ai-agents" aria-labelledby="ai-h">
     <div class="wrap">
       <header class="section-head">
-        <h2 id="llm-h">LLM apps</h2>
-        <p>LLMs on top of real data, with retrieval and tool calling so the answers stay grounded.</p>
+        <h2 id="ai-h">AI agents</h2>
+        <p>Agents and LLM pipelines on real data. The model calls tools or picks from a checked list, so its answers come from the data. My agent work at 314e is private; these two are on <a href="https://github.com/vibhuthespeedst">GitHub</a>.</p>
       </header>
 
       <article class="project" id="datawiz" aria-labelledby="p-datawiz">
         <div class="p-head">
           <div>
             <h3 id="p-datawiz">DataWiz</h3>
-            <p class="what">Chat with a CSV or Excel file</p>
+            <p class="what">Tool-calling agent for CSV and Excel files</p>
           </div>
           <p class="p-meta">
             <span>Solo project, 2025</span>
@@ -836,6 +878,56 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
           </div>
         </div>
       </article>
+
+      <article class="project" id="icd11-coder" aria-labelledby="p-icd">
+        <div class="p-head">
+          <div>
+            <h3 id="p-icd">ICD-11 Clinical Coder</h3>
+            <p class="what">LLM pipeline that codes clinical notes</p>
+          </div>
+          <p class="p-meta">
+            <span>Solo project, 2026</span>
+            <a href="https://github.com/vibhuthespeedst/Code-Prediction">Source on GitHub</a>
+          </p>
+        </div>
+        <p class="lede">Reads an outpatient note in any language and proposes up to three ICD-11 codes, the WHO's diagnosis codes. The model can only pick from a shortlist, and every code it returns is checked against the official classification.</p>
+        <div class="p-grid">
+          <figure class="console">
+            <figcaption><b>One note</b><span>from note to codes</span></figcaption>
+            <ol class="lineage">
+              <li class="src">
+                <div class="layer"><b>Note</b><span>any language</span></div>
+                <div class="note">Names, IDs, phone numbers and dates are stripped before it leaves the machine</div>
+              </li>
+              <li>
+                <div class="layer"><b>Offline search</b><span>BM25</span></div>
+                <div><span class="chip">18,375 codes</span><span class="chip">WHO synonyms</span><span class="chip">5 languages</span></div>
+              </li>
+              <li>
+                <div class="layer"><b>Call 1</b><span>LLM</span></div>
+                <div class="note">English diagnoses, the deciding details and ICD-10 codes</div>
+              </li>
+              <li>
+                <div class="layer"><b>Shortlist</b><span>ICD-10 to ICD-11</span></div>
+                <div class="note">WHO's mapping table, search hits and their child codes</div>
+              </li>
+              <li>
+                <div class="layer"><b>Call 2</b><span>LLM</span></div>
+                <div><span class="chip">up to 3 codes</span><span class="chip">each checked against the MMS</span></div>
+              </li>
+            </ol>
+          </figure>
+          <div>
+            <ul class="facts">
+              <li>Offline first: BM25 over all 18,375 ICD-11 codes, their parents and WHO's synonyms writes a code for every note before any API call, so it still answers without an API key.</li>
+              <li>Models know ICD-10 far better than ICD-11, so the shortlist starts from WHO's ICD-10 to ICD-11 table.</li>
+              <li>Top-1 correct on 58 of 60 dev notes, and on 80% of 145 synthetic notes in 8 languages, using a free Gemini model.</li>
+              <li>A spend cap shared across providers, fallbacks across providers and models, and concurrency that backs off on rate limits.</li>
+            </ul>
+            <p class="stack"><b>Stack:</b> Python, BM25, Gemini, Claude and OpenAI APIs, WHO ICD-API, Docker, GitHub Actions</p>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -850,18 +942,18 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
           <dl>
             <div><dt>Languages</dt><dd>Go, Python, TypeScript, Rust, SQL</dd></div>
             <div><dt>Services</dt><dd>REST APIs, Go with chi, FastAPI, Flask, Next.js route handlers</dd></div>
-            <div><dt>Databases</dt><dd>PostgreSQL, SQL Server, SQLite, Prisma</dd></div>
+            <div><dt>Databases</dt><dd>PostgreSQL, Oracle, SQL Server, SQLite, Prisma</dd></div>
             <div><dt>Testing</dt><dd>Go tests with the race detector, golangci-lint, pytest, Rust unit tests</dd></div>
             <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, Terraform, GitHub Actions, Azure, GCP</dd></div>
-            <div><dt>LLM apps</dt><dd>RAG pipelines, MCP servers, LangChain, LangGraph</dd></div>
+            <div><dt>AI agents</dt><dd>Tool calling, MCP servers, RAG, knowledge graphs, LangChain, LangGraph, Gemini, Claude and OpenAI APIs</dd></div>
           </dl>
         </div>
         <div>
           <h3>Data engineering</h3>
           <dl>
-            <div><dt>Processing</dt><dd>PySpark, Spark SQL, T-SQL, Pandas</dd></div>
+            <div><dt>Processing</dt><dd>PySpark, Spark SQL, T-SQL, PL/SQL, Pandas</dd></div>
             <div><dt>Platforms</dt><dd>Azure Databricks, Delta Lake, Microsoft Fabric, Azure Synapse, Snowflake</dd></div>
-            <div><dt>Orchestration</dt><dd>Azure Data Factory, Apache Airflow, SSIS, Kafka</dd></div>
+            <div><dt>Orchestration</dt><dd>Azure Data Factory, Apache Airflow, SSIS, Kafka, Azure Event Hubs</dd></div>
             <div><dt>Modeling</dt><dd>Medallion layers, star schema, SCD Type 2</dd></div>
             <div><dt>Data quality</dt><dd>PII masking, validation and reconciliation, lineage</dd></div>
           </dl>
@@ -873,7 +965,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
   <section class="band contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <h2 id="contact-h">Contact</h2>
-      <p>I'm looking for remote backend and data engineering work. Email is the quickest way to reach me.</p>
+      <p>I'm looking for remote backend, data engineering and AI agent work. Email is the quickest way to reach me.</p>
       <div class="email">
         <span id="email-text">vibhucr07@gmail.com</span>
         <button type="button" id="copy-email">Copy email</button>
@@ -889,7 +981,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: 0.875rem; }
 </main>
 
 <footer>
-  <div class="wrap">Vibhu Mishra, Bengaluru. Updated November 2026.</div>
+  <div class="wrap">Vibhu Mishra, Bengaluru. Updated December 2026.</div>
 </footer>
 
 <script>
